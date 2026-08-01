@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<!-- <?xml-model href="file:///DLC-TEI.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?> -->
+<?xml-stylesheet type="text/xsl" href="teibp.xsl"?>
+
+<!-- example XML to be used alongside the KHI Usecases Documentation by W. Zieger, s+c / 06-2018) -->
+
+<TEI xmlns:xi="http://www.w3.org/2001/XInclude" xmlns:svg="http://www.w3.org/2000/svg" xmlns:math="http://www.w3.org/1998/Math/MathML" xmlns="http://www.tei-c.org/ns/1.0"
+     xmlns:html="http://www.w3.org/1999/xhtml">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title type="main">KHI Usecases</title>
+                <title type="sub">Examples for  MPDL</title>
+            </titleStmt>
+            <publicationStmt>
+                <publisher>science + computing / Atos</publisher>
+                <pubPlace>Berlin</pubPlace>
+            </publicationStmt>
+            <sourceDesc>
+                <p>This TEI/XML document is the original source</p>
+                <!-- For documents transcribed from another source or sources, use <biblStruct>. -->
+                <!--
+                <biblStruct>
+                <analytic>
+                <author>
+                </author>
+                <title>
+                </title>
+                </analytic>
+                <monogr>
+                <editor>
+                </editor>
+                <title>
+                </title>
+                <imprint>
+                <pubPlace>
+                </pubPlace>
+                <publisher>
+                </publisher>
+                <date when="2018" />
+                </imprint>
+                </monogr>
+                </biblStruct>
+                -->
+                <!-- The loosely structured <bibl> is also an option -->
+                <!--
+                <bibl></bibl>
+                -->
+            </sourceDesc>
+        </fileDesc>
+        <encodingDesc>
+            <!-- ################## Prefixe für externe IDs definieren ################ -->
+            <listPrefixDef>
+                <!--
+                    Nice Description i.e. here:
+                    http://www.tei-c.org/release/doc/tei-p5-doc/de/html/SA.html#SAPU
+                -->
+                <prefixDef ident="census"
+                    matchPattern="([a-zA-Z0-9\-]+)"
+                    replacementPattern="http://census.bbaw.de/easydb/censusID=$1">
+                    <!--
+                        Refer like this: census:10014577 - not sure if this works
+                        in order to get http://census.bbaw.de/easydb/censusID=10014577
+
+                        Note that tei_all.rng requires ident strings to be lower case!
+                    -->
+                </prefixDef>
+                <prefixDef ident="gnd"
+                    matchPattern="([a-zA-Z0-9\-]+)"
+                    replacementPattern="http://d-nb.info/gnd/$1">
+                    <!--
+                        Refer like this: gnd:118553569
+                        in order to get http://d-nb.info/gnd/118553569
+                    -->
+                </prefixDef>
+                <prefixDef ident="dlc"
+                    matchPattern="([a-zA-Z0-9\-\#\:\/]+)"
+                    replacementPattern="http://dlc.mpdl.mpg.de/dlc/view/escidoc:$1">
+
+                    <!--
+                        Refer like this: dlc:11058/fulltext/32
+                        in order to get http://dlc.mpdl.mpg.de/dlc/view/escidoc:11058/fulltext/32
+
+                        Attention: Not sure, if ":" within the referer is ok here, as it's also a delimiter
+                        for the prefix. It validates for tei_all.rng nevertheless.
+
+                        However for internal links other mechanisms may be more suitable.
+                    -->
+                </prefixDef>
+
+            </listPrefixDef>
+            <tagsDecl>
+                <rendition xml:id="w" scheme="css">letter-spacing: 2pt;</rendition>
+                <rendition xml:id="c" scheme="css">text-align: center;</rendition>
+                <rendition xml:id="no_ind" scheme="css">text-indent: none;</rendition>
+                <rendition xml:id="ind-1" scheme="css">text-indent: -1em;</rendition>
+                <rendition xml:id="ind-2" scheme="css">text-indent: -2em;</rendition>
+                <rendition xml:id="ind-3" scheme="css">text-indent: -3em;</rendition>
+                <rendition xml:id="ind" scheme="css">text-indent: 1em;</rendition>
+                <rendition xml:id="r" scheme="css">text-align: right;</rendition>
+                <rendition xml:id="l" scheme="css">text-align: left;</rendition>
+                <rendition xml:id="l1em" scheme="css">margin-left: 1em;</rendition>
+                <rendition xml:id="l2em" scheme="css">margin-left: 2em;</rendition>
+                <rendition xml:id="l3em" scheme="css">margin-left: 3em;</rendition>
+                <rendition xml:id="r1em" scheme="css">margin-right: 1em;</rendition>
+                <rendition xml:id="hidden" scheme="css">display: none;</rendition>
+                <rendition xml:id="s" scheme="css">font-size: .8em;</rendition>
+                <rendition xml:id="x-s" scheme="css">font-size: x-small;</rendition>
+                <rendition xml:id="xx-s" scheme="css">font-size: xx-small;</rendition>
+                <rendition xml:id="lar" scheme="css">font-size: large;</rendition>
+                <rendition xml:id="x-lar" scheme="css">font-size: x-large;</rendition>
+                <rendition xml:id="xx-lar" scheme="css">font-size: xx-large</rendition>
+                <rendition xml:id="smcap" scheme="css">font-variant: small-caps</rendition>
+                <rendition xml:id="i" scheme="css">font-style: italic</rendition>
+                <rendition xml:id="b" scheme="css">font-weight: bold</rendition>
+                <rendition xml:id="rom" scheme="css">font-family: "times new roman", times, serif;</rendition>
+                <rendition xml:id="goth" scheme="css">font-family: "times new roman", times, serif;</rendition>
+                <rendition xml:id="sup" scheme="css">font-size: .7em; vertical-align: super;</rendition>
+                <rendition xml:id="sub" scheme="css">font-size: .7em; vertical-align: sub;</rendition>
+                <rendition xml:id="ul" scheme="css">text-decoration: underline</rendition>
+            </tagsDecl>
+        </encodingDesc>
+    </teiHeader>
+    <text>
+        <body>
+
+            <!-- ################## Example 1a ############################ -->
+            <div>
+                <head>Example 1a: Link to external website</head>
+                <p>
+                    This is the <ptr target="census:10014577" cRef="census:10014577" /> link which should complete itself thanks to the prefixDef definition from the header.<lb/>
+                    <!-- cRef attribute should be enough, however I cannot find examples for this
+                    in the wild so maybe target is fine too. -->
+                    Could be also <ref cRef="census:10014577"> done like this</ref> but we usually do not use
+                    encapsulated text for this kind of Links.<lb/>
+                    But can we encode mutliple targets? <ptr target="http://www.heise.de http://golem.de" />. <lb/>
+                    I do not think so... Only single links <ptr target="http://www.heise.de" /><lb/>
+                </p>
+                <p rendition="#x-lar #b #i">Conclusion: LinkGrp</p>
+                <p>
+                    LinkGrp allows to be parent to multiple ptr elements (or link elements). <lb/>
+                    LinkGrp Example: <lb/>
+                    <linkGrp>
+                        <ptr target="census:10014577" cRef="census:10014577" />
+                        <ptr target="census:10014578" cRef="census:10014578" />
+                        <ptr target="http://www.tei-c.org/release/doc/tei-p5-doc/de/html/ref-linkGrp.html" />
+                    </linkGrp>
+                </p>
+            </div>
+
+            <!-- ################## Example 1b ############################ -->
+            <div>
+                <head>Example 1b: Link to Person or Geolocation (GND)</head>
+                <p>
+                    Lets say we could link to <ref cRef="gnd:121578437" target="gnd:121578437">Donald E. Knuth</ref> who is working in
+                    <ref cRef="gnd:4056932-9" target="gnd:4056932-9">Stanford (California)</ref> ?
+                    <!-- Again I guess cRef attribute should be enough, however I cannot find examples for this
+                    in the wild so maybe target is fine too. -->
+                </p>
+
+
+                <anchor xml:id="KHI76696984"/>
+            </div>
+
+            <!-- ################## Example 2a ############################ -->
+            <div>
+                <head>Example 2a) Link from another external Page into this document</head>
+                <p>
+                    Lets link to<lb/>
+                    <anchor xml:id="KHI6976738469"/> THIS using XML-ID <ptr target="#KHI6976738469" />.
+                    Of course almost any element can get an xml:id - however with anchor there is a clear keyword which means:
+                    For external linking!
+                </p>
+            </div>
+
+            <!-- ################## Example 3a ############################ -->
+            <div>
+                <head>Example 3a) Link to another DLC Document</head>
+                <p>
+                    LinkGrp allows to be parent to multiple ptr elements (or link elements). <lb/>
+                    LinkGrp Example: <lb/>
+                    <linkGrp>
+                        <ptr target="dlc:11058/fulltext/32" cRef="dlc:11058/fulltext/32" />
+                        <ptr target="dlc:11058/fulltext/58" cRef="dlc:11058/fulltext/58" />
+                        <ptr target="http://dlc.mpdl.mpg.de/dlc/view/escidoc:11058/fulltext/58" />
+                    </linkGrp>
+                    <lb/>
+                    Please notice: There may be other possibilities for internal linking.
+                </p>
+            </div>
+
+            <!-- ################## Example 3b ############################ -->
+            <div>
+                <head>Example 3b) From  another DLC document into this document </head>
+                <p>
+                    Same as Example <ref target="#KHI76696984">2a</ref>.
+                </p>
+            </div>
+
+            <!-- ################## Example 4a ############################ -->
+            <div>
+                <head>Example 4a) Comments by editors</head>
+                <!-- lets say there's an image on a page of a manuscript and
+                     there are some aditional informations to provide. I.e.
+                     its a copperplate printing and even some links -->
+                <p>
+                    <figure>
+                        <head>optional title of figure</head>
+                        <figDesc>optional description of figure</figDesc>
+                        <graphic url="http://www.example.org/optional.png" />
+                        <!--    ^^^––––even the graphic url may be optiponal -->
+                        <note type="editorial">
+                            Type of figure: copperplate printing<lb/>
+                            Author: Heinz Quermann<lb/>
+                            <linkGrp>
+                                <ptr target="census:10014577" cRef="census:10014577" />
+                                <ptr target="census:10014578" cRef="census:10014578" />
+                            </linkGrp>
+                        </note>
+                    </figure>
+                    <!-- please notice that <note type="editorial"> may also
+                         occur outside of a figure.
+                         If you prefer <note type="editorial"> occurences
+                         outside of figures anyway - just tell us!
+                         Also linkGrps may occur outside a <figure> as
+                         previous examples showed. If you prefer to have
+                         <lnkGrp>s *always* outside of <figure>s please
+                         tell us.
+                    -->
+                </p>
+            </div>
+        </body>
+    </text>
+</TEI>

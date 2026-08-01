@@ -1,0 +1,4 @@
+Thumbs.db
+.~lock*#
+__pycache__/
+*.pyc

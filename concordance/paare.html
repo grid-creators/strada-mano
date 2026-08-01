@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strada — Verifizierte Paare</title>
+<style>
+  :root{
+    --paper:#FAFAF7; --surface:#FFFFFE; --ink:#26231D; --ink2:#5C574C; --muted:#8A857A;
+    --line:#E3E0D6; --line-soft:#EDEBE2;
+    --accent:#8C5A2B; --accent-ink:#6E4520; --accent-soft:#F3EADF;
+    --ok:#2F7D4F; --ok-soft:#E4F0E8;
+    --serif:Georgia,'Iowan Old Style','Times New Roman',serif;
+    --sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --mono:ui-monospace,'SF Mono',Consolas,'Liberation Mono',monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#1C1B18; --surface:#242320; --ink:#E8E4DA; --ink2:#B5AFA2; --muted:#8A857A;
+      --line:#3A3831; --line-soft:#33322D;
+      --accent:#D2A15E; --accent-ink:#E0B87E; --accent-soft:#33291C;
+      --ok:#3E8E60; --ok-soft:#22352A;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)}
+  a{color:var(--accent-ink)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  header.top{border-bottom:1px solid var(--line);padding:26px 0 18px;background:var(--surface)}
+  .brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px}
+  .brand h1{font:400 28px/1.15 var(--serif);margin:0}
+  .brand .sub{font-size:13.5px;color:var(--ink2)}
+  .brand .sub i{font-family:var(--serif)}
+  .stand{margin:4px 0 14px;font-size:12px;color:var(--muted)}
+  .filters{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+  .filters label{font-size:12px;color:var(--ink2);display:flex;flex-direction:column;gap:3px}
+  .filters select,.filters input{font:inherit;font-size:13.5px;color:var(--ink);background:var(--paper);
+      border:1px solid var(--line);border-radius:5px;padding:6px 8px}
+  .filters input{min-width:230px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .seg button{appearance:none;border:0;background:var(--paper);color:var(--ink2);font:inherit;
+      font-size:13px;padding:7px 13px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+  .hits{font-size:12.5px;color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}
+
+  main{padding:22px 0 70px}
+  .card{display:grid;grid-template-columns:1fr;gap:16px 26px;background:var(--surface);
+      border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:16px}
+  @media(min-width:840px){.card{grid-template-columns:minmax(300px,5fr) 7fr}}
+  .imgs{display:flex;flex-wrap:wrap;gap:12px;align-content:start}
+  figure{margin:0;flex:1 1 140px;max-width:230px}
+  figure a{display:block;background:var(--paper);border:1px solid var(--line-soft);border-radius:6px;overflow:hidden}
+  figure img{display:block;width:100%;height:auto;min-height:120px;object-fit:contain}
+  figcaption{font-size:11.5px;color:var(--ink2);margin-top:5px;line-height:1.35}
+  figcaption .tag{display:inline-block;font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);
+      border-radius:3px;padding:0 5px;margin-right:5px;color:var(--ink2)}
+  figcaption .leg{font-family:var(--mono);font-size:10.5px;color:var(--muted);display:block;
+      overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .txt h3{font:400 19px/1.25 var(--serif);margin:0 0 2px;text-wrap:balance}
+  .txt .cit{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-bottom:10px;overflow-wrap:anywhere}
+  .latin{font-family:var(--serif);font-size:15.5px;line-height:1.65;max-width:62ch;hyphens:auto}
+  .latin .part{display:block;margin:10px 0 2px;font-style:italic;color:var(--accent-ink);font-size:14px}
+  .latin .part:first-child{margin-top:0}
+  .coll{margin-top:10px;font-size:12.5px;color:var(--ink2)}
+  .coll b{font-weight:600}
+  .diascan img{display:block;max-width:100%;border:1px solid var(--line-soft);border-radius:6px;background:var(--paper)}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .links a{display:inline-block;font-size:12.5px;text-decoration:none;background:var(--accent-soft);
+      color:var(--accent-ink);border:1px solid var(--line);border-radius:5px;padding:5px 11px}
+  .links a:hover{border-color:var(--accent)}
+  .scanmsg{font-size:13px;color:var(--ink2);border:1px dashed var(--line);border-radius:6px;padding:12px;margin:0;max-width:62ch}
+  .more{margin:18px 0 0;text-align:center}
+  .more button{appearance:none;font:inherit;font-size:13.5px;background:var(--surface);color:var(--ink);
+      border:1px solid var(--line);border-radius:6px;padding:9px 22px;cursor:pointer}
+  .more button:hover{border-color:var(--accent)}
+  .pill{display:inline-block;font-size:11.5px;line-height:1;padding:4px 8px;border-radius:99px;
+      background:var(--ok-soft);color:var(--ok);vertical-align:2px;margin-left:8px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>Verifizierte Paare</h1>
+      <span class="sub"><i>Magnum ac Novum Opus</i> — Zeichnung &amp; Beschreibung Seite an Seite</span>
+    </div>
+    <p class="stand" id="stand"></p>
+    <div class="filters">
+      <label>Bildband
+        <select id="f-vol"><option value="">alle Bände</option></select>
+      </label>
+      <label>Suche (Kaiser, Legende, Fundort)
+        <input id="f-q" type="search" placeholder="z.&#8202;B. Augustus, CAESAR AVG, Lugduni">
+      </label>
+      <label>Rechte Spalte
+        <span class="seg" role="group" aria-label="Darstellung der Beschreibung">
+          <button id="m-tx" aria-pressed="true">Transkript</button>
+          <button id="m-scan" aria-pressed="false">Diaskeué-Scan</button>
+        </span>
+      </label>
+      <span class="hits" id="hits"></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div id="cards"></div>
+    <div class="more"><button id="morebtn" hidden></button></div>
+  </div>
+</main>
+
+<script src="paare_data.js"></script>
+<script>
+(function(){
+  "use strict";
+  const P = window.PAARE;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  document.getElementById("stand").textContent =
+    P.length.toLocaleString("de-DE") + " verifizierte Beschreibungen · " +
+    P.reduce((a,p)=>a+p.sides.length,0).toLocaleString("de-DE") +
+    " Münzseiten · Scans: DLC (Goobi) und ThULB Jena · Datenstand 6. Juli 2026";
+
+  /* Filter-Vorbereitung */
+  const vols = [...new Set(P.flatMap(p => p.sides.map(s => s.v)))].sort((a,b)=>a-b);
+  const selVol = document.getElementById("f-vol");
+  vols.forEach(v => { const o=document.createElement("option");
+    o.value=v; o.textContent="Band "+String(v).padStart(2,"0"); selVol.appendChild(o); });
+  const inQ = document.getElementById("f-q");
+  let mode = "tx";
+
+  /* DLC-Bildstatus (Probe unten): unknown | ok | notok.
+     Der DLC steht hinter einem Bot-Schutz (Anubis), der eingebettete
+     Bild-Anfragen fremder Seiten abfaengt und Ausfall von Blockade nach
+     aussen ununterscheidbar macht — deshalb nur diese eine Unterscheidung,
+     kein Ausgrauen von Links, kein Offline-Banner. */
+  let dlcState = "unknown";
+  const DLC_MSG = "Der DLC-Scan lässt sich hier nicht einbetten (Bot-Schutz oder Ausfall des DLC-Servers) — bitte über den Phaidra-Link oder „Beschreibung im DLC“ öffnen.";
+
+  function latinHTML(tx){
+    let h = esc(tx);
+    h = h.replace(/In (una|altera|priore|posteriore|auersa)( parte)?\.\s*/g,
+                  m => `<span class="part">${m.trim()}</span>`);
+    return h;
+  }
+  function cardHTML(p){
+    const figs = p.sides.map(s => `
+      <figure>
+        <a href="${esc(s.view)}" target="_blank" rel="noopener" title="Zur Seitenansicht">
+          <img loading="lazy" src="${esc(s.img)}"${s.fb?` data-fb="${esc(s.fb)}"`:""} alt="Münzzeichnung ${s.s==="O"?"Avers":s.s==="R"?"Revers":""}, Bildband ${s.v}, fol. ${esc(s.pb)}">
+        </a>
+        <figcaption><span class="tag">${s.s==="O"?"Av":s.s==="R"?"Rv":"–"}</span>Bd ${String(s.v).padStart(2,"0")}, fol. ${esc(s.pb)}
+          ${s.leg?`<span class="leg" title="${esc(s.leg)}">${esc(s.leg)}</span>`:""}
+        </figcaption>
+      </figure>`).join("");
+    const right = (mode==="tx")
+      ? `<div class="latin">${latinHTML(p.tx || "— (kein Transkript im Bildband zitiert)")}</div>
+         ${p.coll?`<p class="coll"><b>Sammlung/Fundort:</b> ${esc(p.coll)}</p>`:""}`
+      : (dlcState==="notok")
+        ? `<div class="diascan"><p class="scanmsg">${esc(DLC_MSG)}</p></div>`
+        : `<div class="diascan"><img loading="lazy" src="${esc(p.dimg)}" alt="Diaskeué Band ${esc(p.dv)}, Scan ${p.scan}"></div>`;
+    return `<article class="card">
+      <div class="imgs">${figs}</div>
+      <div class="txt">
+        <h3>${esc(p.name)||"Ohne Zuordnungsnamen"}<span class="pill">verifiziert</span></h3>
+        <div class="cit">${esc(p.cit)}</div>
+        ${right}
+        <div class="links">
+          ${p.dph?`<a href="${esc(p.dph)}" target="_blank" rel="noopener">Beschreibungs-Scan bei Phaidra (Wien) &#8599;</a>`:""}
+          ${p.dview?`<a href="${esc(p.dview)}" target="_blank" rel="noopener">Beschreibung im DLC &#8599;</a>`:""}
+        </div>
+      </div>
+    </article>`;
+  }
+
+  const cards = document.getElementById("cards");
+  const morebtn = document.getElementById("morebtn");
+  const hits = document.getElementById("hits");
+  let filtered = [], shown = 0; const PAGE = 60;
+
+  function renderMore(){
+    const chunk = filtered.slice(shown, shown+PAGE);
+    cards.insertAdjacentHTML("beforeend", chunk.map(cardHTML).join(""));
+    shown += chunk.length;
+    morebtn.hidden = shown >= filtered.length;
+    morebtn.textContent = `Weitere ${Math.min(PAGE, filtered.length-shown)} anzeigen (${filtered.length-shown} übrig)`;
+  }
+  function apply(){
+    const v = selVol.value, q = inQ.value.trim().toLowerCase();
+    filtered = P.filter(p => {
+      if(v && !p.sides.some(s => s.v===+v)) return false;
+      if(q && !((p.name||"").toLowerCase().includes(q)
+             || (p.tx||"").toLowerCase().includes(q)
+             || (p.coll||"").toLowerCase().includes(q)
+             || p.sides.some(s => (s.leg||"").toLowerCase().includes(q)))) return false;
+      return true;
+    });
+    cards.innerHTML=""; shown=0; renderMore();
+    hits.textContent = filtered.length.toLocaleString("de-DE")+" Paare";
+  }
+  selVol.addEventListener("change", apply);
+  let deb; inQ.addEventListener("input", ()=>{clearTimeout(deb); deb=setTimeout(apply,200);});
+  morebtn.addEventListener("click", renderMore);
+
+  const bTx = document.getElementById("m-tx"), bScan = document.getElementById("m-scan");
+  function setMode(m){
+    mode = m;
+    bTx.setAttribute("aria-pressed", m==="tx");
+    bScan.setAttribute("aria-pressed", m==="scan");
+    cards.innerHTML=""; const keep = shown; shown=0;
+    while(shown < keep && shown < filtered.length) renderMore();
+  }
+  bTx.addEventListener("click", ()=>setMode("tx"));
+  bScan.addEventListener("click", ()=>setMode("scan"));
+
+  /* Bild-Fallback: laedt eine Quelle nicht, auf die zweite wechseln;
+     Diaskeué-Scans ohne Alternative bekommen einen Hinweistext. */
+  cards.addEventListener("error", e => {
+    const img = e.target;
+    if(img.tagName !== "IMG") return;
+    if(img.dataset.fb && img.src !== img.dataset.fb){
+      img.src = img.dataset.fb;
+      img.removeAttribute("data-fb");
+    } else if(img.closest(".diascan")){
+      const d = document.createElement("p");
+      d.className = "scanmsg";
+      d.textContent = DLC_MSG;
+      img.replaceWith(d);
+    }
+  }, true);
+
+  /* Einbettbarkeits-Probe: ein winziges DLC-Testbild. Laedt es, werden die
+     Diaskeué-Scans eingebettet; scheitert es, zeigt der Scan-Modus die
+     Erklaerung, statt hunderte zum Scheitern verurteilte Bild-Anfragen
+     abzusetzen (die der Bot-Schutz als Angriff werten koennte). */
+  (function(){
+    const probe = new Image();
+    probe.onload = () => { dlcState = "ok"; };
+    probe.onerror = () => { dlcState = "notok"; };
+    probe.src = "https://dlc.mpg.de/api/v1/records/khi_escidoc_102457/files/images/page_master_0001.jpg/full/!40,40/0/default.jpg?probe=" + Date.now();
+  })();
+
+  apply();
+})();
+</script>
+</body>
+</html>

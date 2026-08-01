@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Strada — Magnum ac Novum Opus</title>
+<style>
+  :root {
+    --bg: #f4f2ee; --fg: #23201c; --muted: #6b645b;
+    --card: #fffdfa; --line: #ddd7cd; --accent: #7a1f1f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1a1815; --fg: #e8e3da; --muted: #9a9287;
+            --card: #232019; --line: #3a352d; --accent: #d99a9a; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 3rem 1.5rem 4rem;
+    background: var(--bg); color: var(--fg);
+    font: 16px/1.6 Georgia, "Gentium Book Basic", serif;
+  }
+  .wrap { max-width: 52rem; margin: 0 auto; }
+  h1 { font-size: 1.9rem; margin: 0 0 .3rem; font-weight: normal; }
+  .sub { color: var(--muted); font-style: italic; margin: 0 0 .4rem; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 2.5rem; }
+  h2 { font-size: 1.05rem; margin: 2.5rem 0 .8rem; font-weight: normal;
+       letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  a.card {
+    display: block; padding: 1.1rem 1.2rem; background: var(--card);
+    border: 1px solid var(--line); border-radius: 6px;
+    text-decoration: none; color: inherit;
+  }
+  a.card:hover { border-color: var(--accent); }
+  a.card strong { display: block; color: var(--accent); margin-bottom: .25rem; }
+  a.card span { font-size: .88rem; color: var(--muted); }
+  ul.vols { list-style: none; padding: 0; margin: 0;
+            display: grid; gap: .4rem;
+            grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); }
+  ul.vols a { display: block; padding: .4rem .6rem; background: var(--card);
+              border: 1px solid var(--line); border-radius: 4px;
+              text-decoration: none; color: var(--accent);
+              font-family: ui-monospace, monospace; font-size: .82rem; }
+  ul.vols a:hover { border-color: var(--accent); }
+  .note { margin-top: 3rem; padding: 1rem 1.2rem; border-left: 3px solid var(--line);
+          color: var(--muted); font-size: .88rem; }
+  footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line);
+           color: var(--muted); font-size: .82rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Magnum ac Novum Opus</h1>
+  <p class="sub">Jacopo Strada — Bildbände (FB Gotha) &amp; A.A.A. Numismatωn Antiquorum ΔΙΑΣΚΕΥΗ (UB Würzburg)</p>
+  <p class="meta">Elektronischer Volltext · TEI-XML, gerendert mit TEI Boilerplate im Browser</p>
+
+  <h2>Konkordanz</h2>
+  <div class="grid">
+    <a class="card" href="concordance/dashboard.html">
+      <strong>Dashboard</strong>
+      <span>Stand der Verlinkung Bildband ↔ Diaskeué, je Band aufgeschlüsselt</span>
+    </a>
+    <a class="card" href="concordance/paare.html">
+      <strong>Verifizierte Paare</strong>
+      <span>Zeichnung und Beschreibung Seite an Seite, mit Suche und Bandfilter</span>
+    </a>
+  </div>
+
+  <h2>Bildbände — TEI-Volltext</h2>
+  <ul class="vols">
+    <li><a href="bildbaende/content/magnum_vol01.xml">Vol. 01</a></li>
+    <li><a href="bildbaende/content/magnum_vol02.xml">Vol. 02</a></li>
+    <li><a href="bildbaende/content/magnum_vol03.xml">Vol. 03</a></li>
+    <li><a href="bildbaende/content/magnum_vol04.xml">Vol. 04</a></li>
+    <li><a href="bildbaende/content/magnum_vol05.xml">Vol. 05</a></li>
+    <li><a href="bildbaende/content/magnum_vol06.xml">Vol. 06</a></li>
+    <li><a href="bildbaende/content/magnum_vol07.xml">Vol. 07</a></li>
+    <li><a href="bildbaende/content/magnum_vol08.xml">Vol. 08</a></li>
+    <li><a href="bildbaende/content/magnum_vol09.xml">Vol. 09</a></li>
+    <li><a href="bildbaende/content/magnum_vol10.xml">Vol. 10</a></li>
+    <li><a href="bildbaende/content/magnum_vol11.xml">Vol. 11</a></li>
+    <li><a href="bildbaende/content/magnum_vol12.xml">Vol. 12</a></li>
+    <li><a href="bildbaende/content/magnum_vol13.xml">Vol. 13</a></li>
+    <li><a href="bildbaende/content/magnum_vol14.xml">Vol. 14</a></li>
+    <li><a href="bildbaende/content/magnum_vol16.xml">Vol. 16</a></li>
+    <li><a href="bildbaende/content/magnum_vol17.xml">Vol. 17</a></li>
+    <li><a href="bildbaende/content/magnum_vol18.xml">Vol. 18</a></li>
+    <li><a href="bildbaende/content/magnum_vol19.xml">Vol. 19</a></li>
+    <li><a href="bildbaende/content/magnum_vol20.xml">Vol. 20</a></li>
+    <li><a href="bildbaende/content/magnum_vol21.xml">Vol. 21</a></li>
+    <li><a href="bildbaende/content/magnum_vol22.xml">Vol. 22</a></li>
+    <li><a href="bildbaende/content/magnum_vol23.xml">Vol. 23</a></li>
+    <li><a href="bildbaende/content/magnum_vol24.xml">Vol. 24</a></li>
+    <li><a href="bildbaende/content/magnum_vol25.xml">Vol. 25</a></li>
+    <li><a href="bildbaende/content/magnum_vol26.xml">Vol. 26</a></li>
+    <li><a href="bildbaende/content/magnum_vol27.xml">Vol. 27</a></li>
+    <li><a href="bildbaende/content/magnum_vol28.xml">Vol. 28</a></li>
+    <li><a href="bildbaende/content/magnum_vol29.xml">Vol. 29</a></li>
+    <li><a href="bildbaende/content/magnum_vol30.xml">Vol. 30</a></li>
+  </ul>
+
+  <h2>Diaskeuébände — TEI-Volltext</h2>
+  <ul class="vols">
+    <li><a href="diaskeuebaende/content/UBW_III_160898_vol01.xml">Bd. 01</a></li>
+    <li><a href="diaskeuebaende/content/UBW_III_160898_vol02.xml">Bd. 02</a></li>
+    <li><a href="diaskeuebaende/content/UBW_III_160898_vol03.xml">Bd. 03</a></li>
+    <li><a href="diaskeuebaende/content/UBW_III_160898_vol04.xml">Bd. 04</a></li>
+    <li><a href="diaskeuebaende/content/UBW_III_160898_vol05.xml">Bd. 05</a></li>
+    <li><a href="diaskeuebaende/content/UBW_III_160898_vol06.xml">Bd. 06</a></li>
+    <li><a href="diaskeuebaende/content/UBW_III_160898_vol07.xml">Bd. 07</a></li>
+    <li><a href="diaskeuebaende/content/UBW_III_160898_vol08.xml">Bd. 08</a></li>
+  </ul>
+
+  <div class="note">
+    Die TEI-XML-Dateien werden über eine <code>&lt;?xml-stylesheet?&gt;</code>-Anweisung
+    direkt im Browser per XSLT 1.0 gerendert (TEI Boilerplate). Firefox zeigt sie
+    zuverlässig; in Chromium-Browsern wird die eingebaute XSLT-Unterstützung
+    schrittweise entfernt. Die Konkordanz-Ansichten oben sind reines HTML und
+    davon nicht betroffen.
+  </div>
+
+  <footer>
+    Bildbände: Forschungsbibliothek Gotha, Chart. A 2175 · Scans ThULB Jena.<br />
+    Diaskeué: UB Würzburg, III-160898 · Beschreibungs-Scans Phaidra (Wien).<br />
+    Projektträger: Projekt Digitization Lifecycle am Max-Planck-Institut für Bildungsforschung.
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+MANO-OBVERSE-Zelle fehlt: Dia 2 Scan 343 par 1
+MANO-REVERSE-Zelle fehlt: Dia 2 Scan 343 par 1
+MANO-OBVERSE-Zelle fehlt: Dia 2 Scan 355 par 2
+MANO-REVERSE-Zelle fehlt: Dia 2 Scan 355 par 2
+MANO-OBVERSE-Zelle fehlt: Dia 3 Scan 200 par 3
+MANO-REVERSE-Zelle fehlt: Dia 3 Scan 200 par 3
+MANO-OBVERSE-Zelle fehlt: Dia 3 Scan 217 par 1
+MANO-REVERSE-Zelle fehlt: Dia 3 Scan 217 par 1
+MANO-REVERSE-Zelle fehlt: Dia 3 Scan 353 par 1
+pb n="007 r" mehrfach in Bd 14 — uebersprungen
+pb n="162 r" mehrfach in Bd 14 — uebersprungen

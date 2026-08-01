@@ -1,0 +1,149 @@
+mano_id,check,match_ratio,cit_raw,gefunden_bei,bester_textfund,hinweis
+mano-v01-f049r,text_mismatch,0.03,"UBW, III-160898, Vol. 02, fol. 94r-94v, pag. 13-14, no. 13.",94r,"vol 2, fol. 90r, pag. 5, no. 12 (Scan 176) [0.84]",Textfund
+mano-v01-f050r,text_mismatch,0.03,"UBW, III-160898, Vol. 02, fol. 94r-94v, pag. 13-14, no. 13.",94r,"vol 2, fol. 90r, pag. 5, no. 12 (Scan 176) [0.84]",Textfund
+mano-v01-f163r,no_not_found,,"UBW, III-160898, Vol. 02, fol. 91v, pag. 8, no. 19.",,"vol 2, fol. 51v, pag. 8, no. 19 (Scan 179) [0.84]",Textfund
+mano-v01-f164r,no_not_found,,"UBW, III-160898, Vol. 02, fol. 91v, pag. 8, no. 19.",,"vol 2, fol. 51v, pag. 8, no. 19 (Scan 179) [0.84]",Textfund
+mano-v01-f249r,no_not_found,,"UBW, III-160898, Vol. 02, fol. 91v, pag. 8, no. 18.",,"vol 2, fol. 51v, pag. 8, no. 18 (Scan 179) [0.84]",Textfund
+mano-v01-f257r,no_found,,"UBW, III-160898, Vol. 02, fol. 102v, pag. 30, no. 6.",102v,,
+mano-v01-f258r,no_found,,"UBW, III-160898, Vol. 02, fol. 102v, pag. 30, no. 6.",102v,,
+mano-v01-f264r,no_found,,"UBW, III-160898, Vol. 02, fol. 122r, pag. 69, no. 5.",122r,,
+mano-v01-f320r,no_found,,"UBW, III-160898, Vol. 02, fol. 100r-100v, pag. 25-26, no. 44.",100r,,
+mano-v02-f053r,weak_match,0.79,"UBW, III-160898, Vol. 02, fol. 171r-171v, pag. 168-169, no. 131.",171r,"vol 2, fol. 171r, pag. 168, no. 131 (Scan 338) [0.84]",Textfund
+mano-v02-f054r,weak_match,0.79,"UBW, III-160898, Vol. 02, fol. 171r-171v, pag. 168-169, no. 131.",171r,"vol 2, fol. 171r, pag. 168, no. 131 (Scan 338) [0.84]",Textfund
+mano-v02-f061r,weak_match,0.79,"UBW, III-160898, Vol. 02, fol. 107r-107v, pag. 39-40, no. 18.",107r,"vol 2, fol. 107r, pag. 39, no. 18 (Scan 210) [0.82]",Textfund
+mano-v02-f107r,weak_match,0.75,"UBW, III-160898, Vol. 02, fol. 144r-144v, pag. 113-114, no. 4.",144r,"vol 2, fol. 144r, pag. 113, no. 4 (Scan 284) [0.84]",Textfund
+mano-v02-f108r,weak_match,0.75,"UBW, III-160898, Vol. 02, fol. 144r-144v, pag. 113-114, no. 4.",144r,"vol 2, fol. 144r, pag. 113, no. 4 (Scan 284) [0.84]",Textfund
+mano-v03-f013r,text_mismatch,0.41,"UBW, III-160898, Vol. 02, fol. 140r, pag. 150, no. 29.",140r,"vol 2, fol. 140r, pag. 105, no. 29 (Scan 276) [0.38]",
+mano-v03-f014r,text_mismatch,0.41,"UBW, III-160898, Vol. 02, fol. 140r, pag. 150, no. 29.",140r,"vol 2, fol. 140r, pag. 105, no. 29 (Scan 276) [0.38]",
+mano-v03-f017r,text_mismatch,0.59,"UBW, III-160898, Vol. 02, fol. 132r, pag. 89, no. 7.",132r,"vol 2, fol. 132r, pag. 89, no. 7 (Scan 260) [0.84]",Textfund
+mano-v03-f018r,text_mismatch,0.59,"UBW, III-160898, Vol. 02, fol. 132r, pag. 89, no. 7.",132r,"vol 2, fol. 132r, pag. 89, no. 7 (Scan 260) [0.84]",Textfund
+mano-v03-f071r,weak_match,0.80,"UBW, III-160898, Vol. 02, fol. 132v, pag. 90, no. 11.",132v,"vol 2, fol. 132v, pag. 90, no. 11 (Scan 261) [0.83]",Textfund
+mano-v03-f072r,weak_match,0.80,"UBW, III-160898, Vol. 02, fol. 132v, pag. 90, no. 11.",132v,"vol 2, fol. 132v, pag. 90, no. 11 (Scan 261) [0.83]",Textfund
+mano-v03-f192r,weak_match,0.78,"UBW, III-160898, Vol. 02, fol. 142v, pag. 110, no. 2.",142v,"vol 2, fol. 142v, pag. 110, no. 2 (Scan 281) [0.81]",Textfund
+mano-v03-f193r,weak_match,0.78,"UBW, III-160898, Vol. 02, fol. 142v, pag. 110, no. 2.",142v,"vol 2, fol. 142v, pag. 110, no. 2 (Scan 281) [0.81]",Textfund
+mano-v04-f021r,no_not_found,,"UBW, III-160898, Vol. 04, fol. 154v-155r, pag. 135-136, no. 49.",,"vol 2, fol. 154v, pag. 135, no. 49 (Scan 305) [0.84]","FALSCHER BAND? Zitat sagt vol 4, Text steht in vol 2"
+mano-v04-f056r,no_found,,"UBW, III-160898, Vol. 02, fol. 188r, pag. 202, no. 1.",188r,,
+mano-v04-f248r,no_not_found,,"UBW, III-160898, Vol. 04, fol. 152v, pag. 130, no. 39.",,"vol 2, fol. 152v, pag. 130, no. 39 (Scan 301) [0.84]","FALSCHER BAND? Zitat sagt vol 4, Text steht in vol 2"
+mano-v04-f249r,no_not_found,,"UBW, III-160898, Vol. 04, fol. 152v, pag. 130, no. 39.",,"vol 2, fol. 152v, pag. 130, no. 39 (Scan 301) [0.84]","FALSCHER BAND? Zitat sagt vol 4, Text steht in vol 2"
+mano-v05-f086r,weak_match,0.76,"UBW, III-160898, Vol. 02, fol. 82v, pag. 158, no. 6.",82v,"vol 2, fol. 82v, pag. 158, no. 6 (Scan 164) [0.80]",Textfund
+mano-v05-f087r,weak_match,0.76,"UBW, III-160898, Vol. 02, fol. 82v, pag. 158, no. 6.",82v,"vol 2, fol. 82v, pag. 158, no. 6 (Scan 164) [0.80]",Textfund
+mano-v05-f180r,text_mismatch,0.05,"UBW, III-160898, Vol. 02, fol. 150v, pag. 126, no. 26.",150v,"vol 2, fol. 148v, pag. 122, no. 16 (Scan 293) [0.84]",Textfund
+mano-v05-f181r,text_mismatch,0.05,"UBW, III-160898, Vol. 02, fol. 150v, pag. 126, no. 26.",150v,"vol 2, fol. 148v, pag. 122, no. 16 (Scan 293) [0.84]",Textfund
+mano-v06-f040r,text_mismatch,0.05,"UBW, III-160898, Vol. 02, fol. 152r, pag. 129, no. 34",152r,"vol 2, fol. 152r, pag. 129, no. 36 (Scan 300) [0.84]",Textfund
+mano-v06-f074r,weak_match,0.75,"UBW, III-160898, Vol. 02, fol. 140v, pag. 106, no. 31",140v,"vol 2, fol. 140v, pag. 106, no. 31 (Scan 277) [0.84]",Textfund
+mano-v06-f113r,weak_match,0.69,"UBW, III-160898, Vol. 02, fol. 185r, pag. 196, no. 1",185r,"vol 2, fol. 185r, pag. 196, no. 1 (Scan 366) [0.84]",Textfund
+mano-v06-f130r,text_mismatch,0.37,"UBW, III-160898, Vol. 02, fol. 184r, pag. 194, no. 22",183v,"vol 2, fol. 183v, pag. 193, no. 22 (Scan 363) [0.47]",
+mano-v06-f132r,weak_match,0.68,"UBW, III-160898, Vol. 02, fol. 185r, pag. 196, no. 1",185r,"vol 2, fol. 185r, pag. 196, no. 1 (Scan 366) [0.84]",Textfund
+mano-v06-f139r,weak_match,0.63,"UBW, III-160898, Vol. 02, fol. 181r, pag. 188, no. 07",180v,"vol 2, fol. 180v, pag. 187, no. 7 (Scan 357) [0.67]",
+mano-v06-f153r,text_mismatch,0.50,"UBW, III-160898, Vol. 02, fol. 182v, pag. 191, no. 15",1182v,"vol 2, fol. 1182v, pag. 191, no. 15 (Scan 361) [0.65]",
+mano-v06-f154r,text_mismatch,0.50,"UBW, III-160898, Vol. 02, fol. 182v, pag. 191, no. 15",1182v,"vol 2, fol. 1182v, pag. 191, no. 15 (Scan 361) [0.65]",
+mano-v06-f156r,no_not_found,,"UBW, III-160898, Vol. 06, fol. 181r, pag. 188, no. 9",,"vol 2, fol. 181r, pag. 188, no. 9 (Scan 358) [0.84]","FALSCHER BAND? Zitat sagt vol 6, Text steht in vol 2"
+mano-v06-f163r,weak_match,0.71,"UBW, III-160898, Vol. 02, fol. 180v, pag. 187, no. 7",180v,"vol 2, fol. 180v, pag. 187, no. 7 (Scan 357) [0.84]",Textfund
+mano-v06-f164r,weak_match,0.71,"UBW, III-160898, Vol. 02, fol. 181r, pag. 188, no. 7",180v,"vol 2, fol. 180v, pag. 187, no. 7 (Scan 357) [0.84]",Textfund
+mano-v06-f179r,no_not_found,,"UBW, III-160898, Vol. 02, fol. 182v, pag. 91, no. 16",,"vol 2, fol. 1182v, pag. 191, no. 16 (Scan 361) [0.84]",Textfund
+mano-v06-f180r,no_not_found,,"UBW, III-160898, Vol. 01, fol. 182v, pag. 191, no. 16",,"vol 2, fol. 1182v, pag. 191, no. 16 (Scan 361) [0.84]","FALSCHER BAND? Zitat sagt vol 1, Text steht in vol 2"
+mano-v07-f033r,text_mismatch,0.17,"UBW, III-160898, Vol. 03, fol. 8r-8v, pag. 214-215, no. 1.",8r,"vol 3, fol. 8r, pag. 214, no. 1 (Scan 21) [0.78]",Textfund
+mano-v07-f034r,text_mismatch,0.17,"UBW, III-160898, Vol. 03, fol. 8r-8v, pag. 214-215, no. 1.",8r,"vol 3, fol. 8r, pag. 214, no. 1 (Scan 21) [0.78]",Textfund
+mano-v07-f037r,text_mismatch,0.43,"UBW, III-160898, Vol. 03, fol. 10r-10v, pag. 218-219, no. 9.",10r,"vol 3, fol. 10r, pag. 218, no. 9 (Scan 25) [0.54]",
+mano-v07-f038r,text_mismatch,0.43,"UBW, III-160898, Vol. 03, fol. 10r-10v, pag. 218-219, no. 9.",10r,"vol 3, fol. 10r, pag. 218, no. 9 (Scan 25) [0.54]",
+mano-v07-f049r,text_mismatch,0.43,"UBW, III-160898, Vol. 03, fol. 10r-10v, pag. 218-219, no. 9.",10r,"vol 3, fol. 10r, pag. 218, no. 9 (Scan 25) [0.55]",
+mano-v07-f050r,text_mismatch,0.43,"UBW, III-160898, Vol. 03, fol. 10r-10v, pag. 218-219, no. 9.",10r,"vol 3, fol. 10r, pag. 218, no. 9 (Scan 25) [0.55]",
+mano-v07-f051r,text_mismatch,0.20,"UBW, III-160898, Vol. 03, fol. 9v-10r, pag. 217-218, no. 6.",9v,"vol 3, fol. 9v, pag. 217, no. 6 (Scan 24) [0.34]",
+mano-v07-f052r,text_mismatch,0.20,"UBW, III-160898, Vol. 03, fol. 9v-10r, pag. 217-218, no. 6.",9v,"vol 3, fol. 9v, pag. 217, no. 6 (Scan 24) [0.34]",
+mano-v07-f077r,weak_match,0.79,"UBW, III-160898, Vol. 03, fol. 18v, pag. 235, no. 48.",18v,"vol 3, fol. 18v, pag. 235, no. 48 (Scan 42) [0.84]",Textfund
+mano-v07-f078r,weak_match,0.79,"UBW, III-160898, Vol. 03, fol. 18v, pag. 235, no. 48.",18v,"vol 3, fol. 18v, pag. 235, no. 48 (Scan 42) [0.84]",Textfund
+mano-v07-f119r,weak_match,0.70,"UBW, III-160898, Vol. 03, fol. 8v, pag. 215, no. 2.",8v,"vol 3, fol. 8v, pag. 215, no. 2 (Scan 22) [0.84]",Textfund
+mano-v07-f120r,weak_match,0.70,"UBW, III-160898, Vol. 03, fol. 8v, pag. 215, no. 2.",8v,"vol 3, fol. 8v, pag. 215, no. 2 (Scan 22) [0.84]",Textfund
+mano-v07-f121r,weak_match,0.76,"UBW, III-160898, Vol. 03, fol. 8v-9r, pag. 215-216, no. 2.",8v,"vol 3, fol. 8v, pag. 215, no. 2 (Scan 22) [0.84]",Textfund
+mano-v07-f122r,weak_match,0.76,"UBW, III-160898, Vol. 03, fol. 8v-9r, pag. 215-216, no. 2.",8v,"vol 3, fol. 8v, pag. 215, no. 2 (Scan 22) [0.84]",Textfund
+mano-v07-f172r,text_mismatch,0.02,"UBW, III-160898, Vol. 03, fol. 3r-3v, pag. 204-205, no. 3.",3r,"vol 3, fol. 27v, pag. 252, no. 1 (Scan 60) [0.84]",Textfund
+mano-v07-f177r,text_mismatch,0.07,"UBW, III-160898, Vol. 03, fol. 4v, pag. 207, no. 8.",4v,"vol 3, fol. 5r, pag. 208, no. 11 (Scan 15) [0.84]",Textfund
+mano-v07-f178r,text_mismatch,0.07,"UBW, III-160898, Vol. 03, fol. 4v, pag. 207, no. 8.",4v,"vol 3, fol. 5r, pag. 208, no. 11 (Scan 15) [0.84]",Textfund
+mano-v08-f098r,weak_match,0.78,"UBW, III-160898, Vol. 03, fol. 44r, pag. 285, no. 24.",44r,"vol 3, fol. 44r, pag. 285, no. 24 (Scan 93) [0.81]",Textfund
+mano-v08-f099r,weak_match,0.78,"UBW, III-160898, Vol. 03, fol. 44r, pag. 285, no. 24.",44r,"vol 3, fol. 44r, pag. 285, no. 24 (Scan 93) [0.81]",Textfund
+mano-v08-f108r,no_not_found,,"UBW, III-160898, Vol. 03, fol. 43r, pag. 281, no. 15.",,"vol 3, fol. 42r, pag. 281, no. 15 (Scan 89) [0.84]",Textfund
+mano-v08-f109r,no_not_found,,"UBW, III-160898, Vol. 03, fol. 43r, pag. 281, no. 15.",,"vol 3, fol. 42r, pag. 281, no. 15 (Scan 89) [0.84]",Textfund
+mano-v08-f116r,weak_match,0.79,"UBW, III-160898, Vol. 03, fol. 45v, pag. 288, no. 31.",45v,"vol 3, fol. 45v, pag. 288, no. 31 (Scan 96) [0.82]",Textfund
+mano-v08-f117r,weak_match,0.79,"UBW, III-160898, Vol. 03, fol. 45v, pag. 288, no. 31.",45v,"vol 3, fol. 45v, pag. 288, no. 31 (Scan 96) [0.82]",Textfund
+mano-v08-f123r,weak_match,0.78,"UBW, III-160898, Vol. 03, fol. 65v, pag. 327, no. 28.",65v,"vol 3, fol. 65v, pag. 327, no. 28 (Scan 136) [0.81]",Textfund
+mano-v08-f174r,text_mismatch,0.04,"UBW, III-160898, Vol. 03, fol. 54v, pag. 306, no. 1.",54v,"vol 6, fol. 101v, pag. 1653, no. 1 (Scan 205) [0.13]",
+mano-v08-f175r,text_mismatch,0.04,"UBW, III-160898, Vol. 03, fol. 54v, pag. 306, no. 1.",54v,"vol 6, fol. 101v, pag. 1653, no. 1 (Scan 205) [0.13]",
+mano-v09-f020r,no_found,,"UBW, III-160898, Vol. 03, fol. 41r, pag. 279, no. 10.",41r,,
+mano-v09-f021r,no_found,,"UBW, III-160898, Vol. 03, fol. 41r, pag. 279, no. 10.",41r,,
+mano-v09-f026r,no_found,,"UBW, III-160898, Vol. 03, fol. 73r, pag. 342, no. 5.",73r,,
+mano-v09-f027r,no_found,,"UBW, III-160898, Vol. 03, fol. 73r, pag. 342, no. 5.",73r,,
+mano-v09-f052r,weak_match,0.80,"UBW, III-160898, Vol. 03, fol. 73v, pag. 343, no. 7.",73v,"vol 3, fol. 73v, pag. 343, no. 7 (Scan 152) [0.71]",
+mano-v09-f053r,weak_match,0.80,"UBW, III-160898, Vol. 03, fol. 73v, pag. 343, no. 7.",73v,"vol 3, fol. 73v, pag. 343, no. 7 (Scan 152) [0.71]",
+mano-v09-f066r,text_mismatch,0.05,"UBW, III-160898, Vol. 03, fol. 81v, pag. 353, no. 2.",82v,"vol 3, fol. 78v, pag. 353, no. 2 (Scan 162) [0.84]",Textfund
+mano-v09-f067r,text_mismatch,0.05,"UBW, III-160898, Vol. 03, fol. 81v, pag. 353, no. 2.",82v,"vol 3, fol. 78v, pag. 353, no. 2 (Scan 162) [0.84]",Textfund
+mano-v09-f070r,no_found,,"UBW, III-160898, Vol. 03, fol. 80r, pag. 356, no. 10.",80r,,
+mano-v09-f071r,no_found,,"UBW, III-160898, Vol. 03, fol. 80r, pag. 356, no. 10.",80r,,
+mano-v09-f075r,text_mismatch,0.15,"UBW, III-160898, Vol. 03, fol. 82v-83r, pag. 355-356, no. 9.",82r,"vol 3, fol. 78v, pag. 353, no. 3 (Scan 162) [0.31]",
+mano-v09-f076r,no_not_found,,"UBW, III-160898, Vol. 03, fol. 66v-67r, pag. 323-324, no. 20.",,"vol 3, fol. 63v, pag. 323, no. 20 (Scan 132) [0.84]",Textfund
+mano-v09-f077r,no_not_found,,"UBW, III-160898, Vol. 03, fol. 66v-67r, pag. 323-324, no. 20.",,"vol 3, fol. 63v, pag. 323, no. 20 (Scan 132) [0.84]",Textfund
+mano-v09-f105r,text_mismatch,0.01,"UBW, III-160898, Vol. 03, fol. 66r-66v, pag. 328-329, no. 31.",66r,"vol 3, fol. 64r, pag. 324, no. 21 (Scan 133) [0.84]",Textfund
+mano-v09-f194r,weak_match,0.62,"UBW, III-160898, Vol. 03, fol. 87r, pag. 370, no. 23.",87r,"vol 3, fol. 87r, pag. 370, no. 23 (Scan 179) [0.81]",Textfund
+mano-v09-f195r,weak_match,0.62,"UBW, III-160898, Vol. 03, fol. 87r, pag. 370, no. 23.",87r,"vol 3, fol. 87r, pag. 370, no. 23 (Scan 179) [0.81]",Textfund
+mano-v09-f205r,weak_match,0.62,"UBW, III-160898, Vol. 03, fol. 87r, pag. 370, no. 23.",87r,"vol 3, fol. 87r, pag. 370, no. 23 (Scan 179) [0.81]",Textfund
+mano-v10-f026r,text_mismatch,0.14,"UBW, III-160898, Vol. 03, fol. 92v-94r, pag. 381-382, no. 13.",92v,"vol 3, fol. 92v, pag. 381, no. 13 (Scan 190) [0.20]",
+mano-v10-f027r,text_mismatch,0.14,"UBW, III-160898, Vol. 03, fol. 92v-94r, pag. 381-382, no. 13.",92v,"vol 3, fol. 92v, pag. 381, no. 13 (Scan 190) [0.20]",
+mano-v10-f031r,weak_match,0.63,"UBW, III-160898, Vol. 03, fol. 102r, pag. 396, no. 1.",102r,"vol 3, fol. 102r, pag. 396, no. 1 (Scan 206) [0.82]",Textfund
+mano-v10-f104r,weak_match,0.80,"UBW, III-160898, Vol. 03, fol. 100v, pag. 393, no. 12.",99v,"vol 3, fol. 99v, pag. 393, no. 12 (Scan 203) [0.84]",Textfund
+mano-v11-f022r,text_mismatch,0.42,"UBW, III-160898, Vol. 03, fol. 132v-133r, pag. 453-454, no. 76.",132v,"vol 3, fol. 132v, pag. 453, no. 76 (Scan 268) [0.19]",
+mano-v11-f023r,text_mismatch,0.42,"UBW, III-160898, Vol. 03, fol. 132v-133r, pag. 453-454, no. 76.",132v,"vol 3, fol. 132v, pag. 453, no. 76 (Scan 268) [0.19]",
+mano-v11-f100r,no_not_found,,"UBW, III-160898, Vol. 03, fol. 138r, pag. 464, no. 17.",,"vol 3, fol. 138r, pag. 464, no. 7 (Scan 279) [0.84]",Textfund
+mano-v11-f101r,no_not_found,,"UBW, III-160898, Vol. 03, fol. 138r, pag. 464, no. 17.",,"vol 3, fol. 138r, pag. 464, no. 7 (Scan 279) [0.84]",Textfund
+mano-v11-f152r,weak_match,0.77,"UBW, III-160898, Vol. 03, fol. 127r, pag. 442, no. 48.",127r,"vol 3, fol. 127r, pag. 442, no. 48 (Scan 257) [0.80]",Textfund
+mano-v11-f162r,text_mismatch,0.04,"UBW, III-160898, Vol. 03, fol. 124v, pag. 437, no. 35.",124v,"vol 3, fol. 132v, pag. 453, no. 75 (Scan 268) [0.37]",
+mano-v11-f163r,text_mismatch,0.04,"UBW, III-160898, Vol. 03, fol. 124v, pag. 437, no. 35.",124v,"vol 3, fol. 132v, pag. 453, no. 75 (Scan 268) [0.37]",
+mano-v11-f212r,weak_match,0.75,"UBW, III-160898, Vol. 03, fol. 138r-138v, pag. 464-465, no. 8.",138r,"vol 3, fol. 138r, pag. 464, no. 8 (Scan 279) [0.67]",
+mano-v11-f213r,weak_match,0.75,"UBW, III-160898, Vol. 03, fol. 138r-138v, pag. 464-465, no. 8.",138r,"vol 3, fol. 138r, pag. 464, no. 8 (Scan 279) [0.67]",
+mano-v11-f245r,weak_match,0.80,"UBW, III-160898, Vol. 03, fol. 141v, pag. 471, no. 35.",141v,"vol 3, fol. 141v, pag. 471, no. 35 (Scan 286) [0.83]",Textfund
+mano-v11-f246r,weak_match,0.80,"UBW, III-160898, Vol. 03, fol. 141v, pag. 471, no. 35.",141v,"vol 3, fol. 141v, pag. 471, no. 35 (Scan 286) [0.83]",Textfund
+mano-v11-f251r,weak_match,0.72,"UBW, III-160898, Vol. 03, fol. 144r, pag. 476, no. 50.",144r,"vol 3, fol. 144r, pag. 476, no. 50 (Scan 291) [0.84]",Textfund
+mano-v11-f252r,weak_match,0.72,"UBW, III-160898, Vol. 03, fol. 144r, pag. 476, no. 50.",144r,"vol 3, fol. 144r, pag. 476, no. 50 (Scan 291) [0.84]",Textfund
+mano-v11-f291r,weak_match,0.79,"UBW, III-160898, Vol. 03, fol. 142v, pag. 473, no. 40.",142v,"vol 3, fol. 142v, pag. 473, no. 40 (Scan 288) [0.83]",Textfund
+mano-v11-f292r,weak_match,0.79,"UBW, III-160898, Vol. 03, fol. 142v, pag. 473, no. 40.",142v,"vol 3, fol. 142v, pag. 473, no. 40 (Scan 288) [0.83]",Textfund
+mano-v11-f301r,no_not_found,,"UBW, III-160898, Vol. 03, fol. 139r, pag. 448, no. 64.",,"vol 3, fol. 130r, pag. 448, no. 64 (Scan 263) [0.84]",Textfund
+mano-v11-f302r,no_not_found,,"UBW, III-160898, Vol. 03, fol. 139r, pag. 448, no. 64.",,"vol 3, fol. 130r, pag. 448, no. 64 (Scan 263) [0.84]",Textfund
+mano-v11-f333r,weak_match,0.73,"UBW, III-160898, Vol. 03, fol. 150r-150v, pag. 488-489, no. 2.",150r,"vol 3, fol. 150r, pag. 488, no. 2 (Scan 303) [0.84]",Textfund
+mano-v11-f334r,weak_match,0.73,"UBW, III-160898, Vol. 03, fol. 150r-150v, pag. 488-489, no. 2.",150r,"vol 3, fol. 150r, pag. 488, no. 2 (Scan 303) [0.84]",Textfund
+mano-v12-f035r,no_not_found,,"UBW, III-160898, Vol. 03, fol. 124v-125r, pag. 437-438, no. 36.",,"vol 3, fol. 124v, pag. 437, no. 35 (Scan 252) [0.84]",Textfund
+mano-v12-f036r,no_not_found,,"UBW, III-160898, Vol. 03, fol. 124v-125r, pag. 437-438, no. 36.",,"vol 3, fol. 124v, pag. 437, no. 35 (Scan 252) [0.84]",Textfund
+mano-v12-f050r,text_mismatch,0.57,"UBW, III-160898, Vol. 03, fol. 172r, pag. 532, pag. 11.",172r,"vol 3, fol. 172r, pag. 532, no. 11 (Scan 347) [0.72]",
+mano-v12-f072r,weak_match,0.80,"UBW, III-160898, Vol. 03, fol. 141v, pag. 471, no. 35.",141v,"vol 3, fol. 141v, pag. 471, no. 35 (Scan 286) [0.83]",Textfund
+mano-v12-f076r,weak_match,0.75,"UBW, III-160898, Vol. 03, fol. 138r, pag. 464, no. 8.",138r,"vol 3, fol. 138r, pag. 464, no. 8 (Scan 279) [0.67]",
+mano-v12-f090r-1,text_mismatch,0.02,"UBW, III-160898, Vol. 03, fol. 165r, pag. 518, no. 50.",165r,"vol 3, fol. 166r, pag. 520, no. 56 (Scan 335) [0.84]",Textfund
+mano-v12-f223r,weak_match,0.77,"UBW, III-160898, Vol. 03, fol. 177v, pag. 543, no. 1",177v,"vol 3, fol. 177v, pag. 543, no. 1 (Scan 358) [0.81]",Textfund
+mano-v12-f224r,weak_match,0.77,"UBW, III-160898, Vol. 03, fol. 177v, pag. 543, no. 1",177v,"vol 3, fol. 177v, pag. 543, no. 1 (Scan 358) [0.81]",Textfund
+mano-v12-f227r,weak_match,0.65,"UBW, III-160898, Vol. 03, fol. 177v-178r, pag. 543-544, no. 2.",177v,"vol 3, fol. 177v, pag. 543, no. 2 (Scan 358) [0.84]",Textfund
+mano-v12-f228r,weak_match,0.65,"UBW, III-160898, Vol. 03, fol. 177v-178r, pag. 543-544, no. 2.",177v,"vol 3, fol. 177v, pag. 543, no. 2 (Scan 358) [0.84]",Textfund
+mano-v12-f232r,weak_match,0.69,"UBW, III-160898, Vol. 03, fol. 178v, pag. 545, no. 5.",178v,"vol 3, fol. 178v, pag. 545, no. 5 (Scan 360) [0.84]",Textfund
+mano-v12-f233r,text_mismatch,0.46,"UBW, III-160898, Vol. 03, fol. 178r, pag. 544, no. 3.",178r,"vol 3, fol. 178r, pag. 544, no. 3 (Scan 359) [0.57]",
+mano-v12-f234r,text_mismatch,0.46,"UBW, III-160898, Vol. 03, fol. 178r, pag. 544, no. 3.",178r,"vol 3, fol. 178r, pag. 544, no. 3 (Scan 359) [0.57]",
+mano-v13-f042r,weak_match,0.79,"UBW, III-160898, Vol. 03, fol. 204r-204v, pag. 594-595, no. 109.",204r,"vol 3, fol. 204r, pag. 594, no. 109 (Scan 411) [0.82]",Textfund
+mano-v13-f158r,no_not_found,,"UBW, III-160898, Vol. 03, fol. 189v, pag. 565, no. 35.",,"vol 3, fol. 186v, pag. 559, no. 22 (Scan 376) [0.29]",
+mano-v13-f159r,no_not_found,,"UBW, III-160898, Vol. 03, fol. 189v, pag. 565, no. 35.",,"vol 3, fol. 186v, pag. 559, no. 22 (Scan 376) [0.29]",
+mano-v13-f164r,no_not_found,,"UBW, III-160898, Vol. 03, fol. 193v, pag. 573, no. 53.",,"vol 3, fol. 186v, pag. 559, no. 22 (Scan 376) [0.41]",
+mano-v13-f165r,no_not_found,,"UBW, III-160898, Vol. 03, fol. 193v, pag. 573, no. 53.",,"vol 3, fol. 186v, pag. 559, no. 22 (Scan 376) [0.41]",
+mano-v13-f177r,text_mismatch,0.06,"UBW, III-160898, Vol. 03, fol. 207v-208r, pag. 601-602, no. 5.",207v,"vol 3, fol. 217v, pag. 621, no. 2 (Scan 438) [0.84]",Textfund
+mano-v13-f221r,text_mismatch,0.48,"UBW, III-160898, Vol. 03, fol. 214r, pag. 614, no. 39.",214r,"vol 3, fol. 214r, pag. 614, no. 39 (Scan 431) [0.68]",
+mano-v13-f274r,no_not_found,,"UBW, III-160898, Vol. 03, fol. 190r, pag. 570, no. 45.",,"vol 3, fol. 192r, pag. 570, no. 45 (Scan 387) [0.84]",Textfund
+mano-v13-f275r,no_not_found,,"UBW, III-160898, Vol. 03, fol. 190r, pag. 570, no. 45.",,"vol 3, fol. 192r, pag. 570, no. 45 (Scan 387) [0.84]",Textfund
+mano-v13-f285r,weak_match,0.74,"UBW, III-160898, Vol. 03, fol. 220v, pag. 627, no. 6.",220v,"vol 3, fol. 220v, pag. 627, no. 6 (Scan 444) [0.77]",Textfund
+mano-v13-f287r,weak_match,0.74,"UBW, III-160898, Vol. 03, fol. 220v, pag. 627, no. 6.",220v,"vol 3, fol. 220v, pag. 627, no. 6 (Scan 444) [0.77]",Textfund
+mano-v13-f287r,weak_match,0.74,"UBW, III-160898, Vol. 03, fol. 220v, pag. 627, no. 6.",220v,"vol 3, fol. 220v, pag. 627, no. 6 (Scan 444) [0.77]",Textfund
+mano-v13-f292r,weak_match,0.79,"UBW, III-160898, Vol. 03, fol. 224r-224v, pag. 634-635, no. 23.",224r,"vol 3, fol. 224r, pag. 634, no. 23 (Scan 451) [0.82]",Textfund
+mano-v13-f293r,weak_match,0.79,"UBW, III-160898, Vol. 03, fol. 224r-224v, pag. 634-635, no. 23.",224r,"vol 3, fol. 224r, pag. 634, no. 23 (Scan 451) [0.82]",Textfund
+mano-v13-f304r,weak_match,0.75,"UBW, III-160898, Vol. 03, fol. 220v, pag. 627, no. 6.",220v,"vol 3, fol. 220v, pag. 627, no. 6 (Scan 444) [0.78]",Textfund
+mano-v13-f326r,weak_match,0.76,"UBW, III-160898, Vol. 03, fol. 219v, pag. 625, no. 2.",219v,"vol 3, fol. 219v, pag. 625, no. 2 (Scan 442) [0.76]",Textfund
+mano-v13-f327r,weak_match,0.76,"UBW, III-160898, Vol. 03, fol. 219v, pag. 625, no. 2.",219v,"vol 3, fol. 219v, pag. 625, no. 2 (Scan 442) [0.76]",Textfund
+mano-v13-f331r,weak_match,0.75,"UBW, III-160898, Vol. 03, fol. 225r, pag. 636, no. 28.",225r,"vol 3, fol. 225r, pag. 636, no. 28 (Scan 453) [0.77]",Textfund
+mano-v13-f339r,weak_match,0.77,"UBW, III-160898, Vol. 03, fol. 224v, pag. 635, no. 25.",224v,"vol 3, fol. 224v, pag. 635, no. 25 (Scan 452) [0.80]",Textfund
+mano-v14-f017r,weak_match,0.71,"UBW, III-160898, Vol. 04, fol. 7r, pag. 651, no. 15.",7r,"vol 4, fol. 7r, pag. 651, no. 15 (Scan 13) [0.84]",Textfund
+mano-v14-f018r,weak_match,0.71,"UBW, III-160898, Vol. 04, fol. 7r, pag. 651, no. 15.",7r,"vol 4, fol. 7r, pag. 651, no. 15 (Scan 13) [0.84]",Textfund
+mano-v14-f027r,weak_match,0.79,"UBW, III-160898, Vol. 04, fol. 13v, pag. 664, no. 1.",13v,"vol 4, fol. 13v, pag. 664, no. 1 (Scan 26) [0.70]",
+mano-v14-f028r,weak_match,0.79,"UBW, III-160898, Vol. 04, fol. 13v, pag. 664, no. 1.",13v,"vol 4, fol. 13v, pag. 664, no. 1 (Scan 26) [0.70]",
+mano-v14-f051r,text_mismatch,0.32,"UBW, III-160898, Vol. 04, fol. 15v, pag. 668, no. 9.",15v,"vol 4, fol. 15v, pag. 668, no. 9 (Scan 30) [0.84]",Textfund
+mano-v14-f052r,text_mismatch,0.32,"UBW, III-160898, Vol. 04, fol. 15v, pag. 668, no. 9.",15v,"vol 4, fol. 15v, pag. 668, no. 9 (Scan 30) [0.84]",Textfund
+mano-v14-f069r,weak_match,0.74,"UBW, III-160898, Vol. 04, fol. 4r, pag. 645, no. 4.",4r,"vol 4, fol. 4r, pag. 645, no. 4 (Scan 7) [0.84]",Textfund
