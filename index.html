@@ -37,11 +37,16 @@
   ul.vols { list-style: none; padding: 0; margin: 0;
             display: grid; gap: .4rem;
             grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); }
-  ul.vols a { display: block; padding: .4rem .6rem; background: var(--card);
+  ul.vols a, ul.vols span {
+              display: block; padding: .4rem .6rem; background: var(--card);
               border: 1px solid var(--line); border-radius: 4px;
               text-decoration: none; color: var(--accent);
               font-family: ui-monospace, monospace; font-size: .82rem; }
+  ul.vols a::after { content: " ↗"; opacity: .5; }
   ul.vols a:hover { border-color: var(--accent); }
+  ul.vols span { color: var(--muted); background: transparent;
+                 border-style: dashed; cursor: default; }
+  .src { font-size: .85rem; color: var(--muted); margin: -.4rem 0 .9rem; }
   .note { margin-top: 3rem; padding: 1rem 1.2rem; border-left: 3px solid var(--line);
           color: var(--muted); font-size: .88rem; }
   footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line);
@@ -67,57 +72,59 @@
     </a>
   </div>
 
-  <h2>Bildbände — TEI-Volltext</h2>
+  <h2>Bildbände — Digitalisate</h2>
+  <p class="src">Digital Libraries Connected, Kunsthistorisches Institut in Florenz (MPDL)</p>
   <ul class="vols">
-    <li><a href="bildbaende/content/magnum_vol01.xml">Vol. 01</a></li>
-    <li><a href="bildbaende/content/magnum_vol02.xml">Vol. 02</a></li>
-    <li><a href="bildbaende/content/magnum_vol03.xml">Vol. 03</a></li>
-    <li><a href="bildbaende/content/magnum_vol04.xml">Vol. 04</a></li>
-    <li><a href="bildbaende/content/magnum_vol05.xml">Vol. 05</a></li>
-    <li><a href="bildbaende/content/magnum_vol06.xml">Vol. 06</a></li>
-    <li><a href="bildbaende/content/magnum_vol07.xml">Vol. 07</a></li>
-    <li><a href="bildbaende/content/magnum_vol08.xml">Vol. 08</a></li>
-    <li><a href="bildbaende/content/magnum_vol09.xml">Vol. 09</a></li>
-    <li><a href="bildbaende/content/magnum_vol10.xml">Vol. 10</a></li>
-    <li><a href="bildbaende/content/magnum_vol11.xml">Vol. 11</a></li>
-    <li><a href="bildbaende/content/magnum_vol12.xml">Vol. 12</a></li>
-    <li><a href="bildbaende/content/magnum_vol13.xml">Vol. 13</a></li>
-    <li><a href="bildbaende/content/magnum_vol14.xml">Vol. 14</a></li>
-    <li><a href="bildbaende/content/magnum_vol16.xml">Vol. 16</a></li>
-    <li><a href="bildbaende/content/magnum_vol17.xml">Vol. 17</a></li>
-    <li><a href="bildbaende/content/magnum_vol18.xml">Vol. 18</a></li>
-    <li><a href="bildbaende/content/magnum_vol19.xml">Vol. 19</a></li>
-    <li><a href="bildbaende/content/magnum_vol20.xml">Vol. 20</a></li>
-    <li><a href="bildbaende/content/magnum_vol21.xml">Vol. 21</a></li>
-    <li><a href="bildbaende/content/magnum_vol22.xml">Vol. 22</a></li>
-    <li><a href="bildbaende/content/magnum_vol23.xml">Vol. 23</a></li>
-    <li><a href="bildbaende/content/magnum_vol24.xml">Vol. 24</a></li>
-    <li><a href="bildbaende/content/magnum_vol25.xml">Vol. 25</a></li>
-    <li><a href="bildbaende/content/magnum_vol26.xml">Vol. 26</a></li>
-    <li><a href="bildbaende/content/magnum_vol27.xml">Vol. 27</a></li>
-    <li><a href="bildbaende/content/magnum_vol28.xml">Vol. 28</a></li>
-    <li><a href="bildbaende/content/magnum_vol29.xml">Vol. 29</a></li>
-    <li><a href="bildbaende/content/magnum_vol30.xml">Vol. 30</a></li>
+    <li><a href="https://dlc.mpdl.mpg.de/dlc/view/escidoc:102439/recto-verso">Vol. 01</a></li>
+    <li><a href="https://dlc.mpdl.mpg.de/dlc/view/escidoc:104158/recto-verso">Vol. 02</a></li>
+    <li><a href="https://dlc.mpdl.mpg.de/dlc/view/escidoc:104177/recto-verso">Vol. 03</a></li>
+    <li><a href="https://dlc.mpdl.mpg.de/dlc/view/escidoc:104184/recto-verso">Vol. 04</a></li>
+    <li><a href="https://dlc.mpdl.mpg.de/dlc/view/escidoc:104648/recto-verso">Vol. 05</a></li>
+    <li><a href="https://dlc.mpdl.mpg.de/dlc/view/escidoc:104652/recto-verso">Vol. 06</a></li>
+    <li><a href="https://dlc.mpdl.mpg.de/dlc/view/escidoc:104656/recto-verso">Vol. 07</a></li>
+    <li><a href="https://dlc.mpdl.mpg.de/dlc/view/escidoc:104660/recto-verso">Vol. 08</a></li>
+    <li><a href="https://dlc.mpdl.mpg.de/dlc/view/escidoc:104664/recto-verso">Vol. 09</a></li>
+    <li><a href="https://dlc.mpdl.mpg.de/dlc/view/escidoc:104668/recto-verso">Vol. 10</a></li>
+    <li><a href="https://dlc.mpdl.mpg.de/dlc/view/escidoc:104672/recto-verso">Vol. 11</a></li>
+    <li><a href="https://dlc.mpdl.mpg.de/dlc/view/escidoc:104676/recto-verso">Vol. 12</a></li>
+    <li><span title="noch kein Digitalisat verzeichnet">Vol. 13</span></li>
+    <li><span title="noch kein Digitalisat verzeichnet">Vol. 14</span></li>
+    <li><span title="noch kein Digitalisat verzeichnet">Vol. 16</span></li>
+    <li><span title="noch kein Digitalisat verzeichnet">Vol. 17</span></li>
+    <li><span title="noch kein Digitalisat verzeichnet">Vol. 18</span></li>
+    <li><span title="noch kein Digitalisat verzeichnet">Vol. 19</span></li>
+    <li><span title="noch kein Digitalisat verzeichnet">Vol. 20</span></li>
+    <li><span title="noch kein Digitalisat verzeichnet">Vol. 21</span></li>
+    <li><span title="noch kein Digitalisat verzeichnet">Vol. 22</span></li>
+    <li><span title="noch kein Digitalisat verzeichnet">Vol. 23</span></li>
+    <li><span title="noch kein Digitalisat verzeichnet">Vol. 24</span></li>
+    <li><span title="noch kein Digitalisat verzeichnet">Vol. 25</span></li>
+    <li><span title="noch kein Digitalisat verzeichnet">Vol. 26</span></li>
+    <li><span title="noch kein Digitalisat verzeichnet">Vol. 27</span></li>
+    <li><span title="noch kein Digitalisat verzeichnet">Vol. 28</span></li>
+    <li><a href="https://dlc.mpdl.mpg.de/dlc/view/escidoc:104680/recto-verso">Vol. 29</a></li>
+    <li><a href="https://dlc.mpdl.mpg.de/dlc/view/escidoc:104684/recto-verso">Vol. 30</a></li>
   </ul>
 
-  <h2>Diaskeuébände — TEI-Volltext</h2>
+  <h2>Diaskeuébände — Digitalisate</h2>
+  <p class="src">PHAIDRA, Universität Wien · Vorlage UB Würzburg III-160898 · CC BY-NC 2.0 AT</p>
   <ul class="vols">
-    <li><a href="diaskeuebaende/content/UBW_III_160898_vol01.xml">Bd. 01</a></li>
-    <li><a href="diaskeuebaende/content/UBW_III_160898_vol02.xml">Bd. 02</a></li>
-    <li><a href="diaskeuebaende/content/UBW_III_160898_vol03.xml">Bd. 03</a></li>
-    <li><a href="diaskeuebaende/content/UBW_III_160898_vol04.xml">Bd. 04</a></li>
-    <li><a href="diaskeuebaende/content/UBW_III_160898_vol05.xml">Bd. 05</a></li>
-    <li><a href="diaskeuebaende/content/UBW_III_160898_vol06.xml">Bd. 06</a></li>
-    <li><a href="diaskeuebaende/content/UBW_III_160898_vol07.xml">Bd. 07</a></li>
-    <li><a href="diaskeuebaende/content/UBW_III_160898_vol08.xml">Bd. 08</a></li>
+    <li><a href="https://phaidra.univie.ac.at/detail/o:528858">Bd. 01</a></li>
+    <li><a href="https://phaidra.univie.ac.at/detail/o:529257">Bd. 02</a></li>
+    <li><a href="https://phaidra.univie.ac.at/detail/o:529640">Bd. 03</a></li>
+    <li><a href="https://phaidra.univie.ac.at/detail/o:530104">Bd. 04</a></li>
+    <li><span title="noch kein Digitalisat verzeichnet">Bd. 05</span></li>
+    <li><a href="https://phaidra.univie.ac.at/detail/o:530958">Bd. 06</a></li>
+    <li><a href="https://phaidra.univie.ac.at/detail/o:531354">Bd. 07</a></li>
+    <li><a href="https://phaidra.univie.ac.at/detail/o:531777">Bd. 08</a></li>
   </ul>
 
   <div class="note">
-    Die TEI-XML-Dateien werden über eine <code>&lt;?xml-stylesheet?&gt;</code>-Anweisung
-    direkt im Browser per XSLT 1.0 gerendert (TEI Boilerplate). Firefox zeigt sie
-    zuverlässig; in Chromium-Browsern wird die eingebaute XSLT-Unterstützung
-    schrittweise entfernt. Die Konkordanz-Ansichten oben sind reines HTML und
-    davon nicht betroffen.
+    Die Bandlisten verweisen direkt auf die Digitalisate der haltenden
+    Einrichtungen. Gestrichelt umrandete Bände sind in den Projektdaten noch
+    ohne Digitalisat-Kennung. Die TEI-Volltexte selbst liegen als XML im
+    <a href="https://github.com/grid-creators/strada-mano">Repository</a>
+    unter <code>bildbaende/content/</code> und <code>diaskeuebaende/content/</code>.
   </div>
 
   <footer>
