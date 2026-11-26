@@ -1,5 +1,14 @@
 # Phase 1 — Konkordanz-Extraktion und Validierung: Ergebnisbericht
 
+> **Nachtrag 26.11.2026:** Die Validierung bestätigt einen Verweis jetzt auch,
+> wenn ≥ 85 % des Bildband-Transkripts in Reihenfolge an der zitierten Stelle
+> wiederkehren (Spalte `coverage`). Damit sind alle 69 `weak_match`- und 20 der
+> 43 `text_mismatch`-Fälle bestätigt; sie scheiterten nur am Rahmentext
+> („In una parte“) bzw. am Textvergleich bei langen Transkripten. Neuer Stand:
+> **1 655 verifiziert** (96,6 %), 25 `no_not_found`, 23 `text_mismatch`,
+> 11 `no_found`; Review-Liste 59 statt 148 Fälle. Die übrigen Zahlen unten
+> beziehen sich auf den Lauf vom 6.7.2026.
+
 Stand: 2026-07-06 · Skripte: `scripts/extract_concordance.py`, `scripts/validate_concordance.py`
 Daten: `concordance/concordance.csv` (Extraktion), `concordance/validation.csv` (Prüfergebnis)
 

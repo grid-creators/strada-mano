@@ -32,13 +32,29 @@ DLC_ESC_RE = re.compile(r"escidoc[:_](\d+)")
 
 VERIFIED_T = 0.80
 WEAK_T = 0.60
+# Abdeckung: Anteil des Bildband-Transkripts, der in Reihenfolge an der
+# zitierten Diaskeué-Stelle wiederkehrt. Faengt die Faelle auf, in denen die
+# Gesamt-Ratio nur wegen Rahmentext sinkt (Transkript beginnt mit "In una
+# parte", die Diaskeué-Stelle mit der Absatznummer; Zitat endet mitten im Satz).
+# Unverwandte Absaetze erreichen < 0.75 (gemessen an allen text_mismatch-Faellen).
+COVERAGE_T = 0.85
+LEAD_RE = re.compile(r"^in (una|altera|priore|posteriore|auersa)( parte)?\s+")
+
+
+def coverage(transcript, window):
+    """Anteil der Transkript-Zeichen, die in Reihenfolge im Fenster vorkommen."""
+    t = LEAD_RE.sub("", transcript)
+    if not t:
+        return 0.0
+    sm = SequenceMatcher(None, t, window[:len(t) + 200], autojunk=False)
+    return sum(b.size for b in sm.get_matching_blocks()) / len(t)
 
 
 def check_row(row, dia):
     """Liefert dict mit Pruefergebnissen fuer eine Konkordanz-Zeile."""
     res = {"check": "", "resolved_by": "", "found_scan": "", "found_fol": "",
-           "match_ratio": "", "pb_scan": "", "url_scan": "", "url_escidoc": "",
-           "scan_check": ""}
+           "match_ratio": "", "coverage": "", "pb_scan": "", "url_scan": "",
+           "url_escidoc": "", "scan_check": ""}
     fols = row["dia_fols"].split("+") if row["dia_fols"] else []
     no = int(row["dia_no"]) if row["dia_no"] else None
 
@@ -82,9 +98,14 @@ def check_row(row, dia):
     if len(transcript) >= 40:
         window = norm_for_match(dia.stream_from(hit, hit_off))[:len(transcript) + 80]
         ratio = SequenceMatcher(None, transcript, window).ratio()
+        cov = coverage(transcript, norm_for_match(dia.stream_from(hit, hit_off)))
         res["match_ratio"] = f"{ratio:.2f}"
+        res["coverage"] = f"{cov:.2f}"
         if ratio >= VERIFIED_T:
             res["check"] = "verified"
+        elif cov >= COVERAGE_T:
+            res["check"] = "verified"
+            res["resolved_by"] += "+coverage"
         elif ratio >= WEAK_T:
             res["check"] = "weak_match"
         else:
@@ -119,8 +140,8 @@ def main():
         return dia_cache[vol]
 
     empty = {"check": "", "resolved_by": "", "found_scan": "", "found_fol": "",
-             "match_ratio": "", "pb_scan": "", "url_scan": "", "url_escidoc": "",
-             "scan_check": ""}
+             "match_ratio": "", "coverage": "", "pb_scan": "", "url_scan": "",
+             "url_escidoc": "", "scan_check": ""}
     out_rows = []
     for r in rows:
         if r["cit_status"] != "ok":

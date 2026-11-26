@@ -12,7 +12,7 @@ import re
 import sys
 from pathlib import Path
 
-from concordance_lib import extract_bildband, parse_citation, squash
+from concordance_lib import extract_bildband, is_template, parse_citation, squash
 
 MANO_VOL_RE = re.compile(r"magnum_vol(\d+)\.xml$")
 CENSUS_RE = re.compile(r"censusID=(\d+)")
@@ -22,6 +22,29 @@ FOL_FROM_PB_RE = re.compile(r"^(\d+)\s*([rv])", re.IGNORECASE)
 def first(fields, key, i=0):
     vals = fields.get(key, [])
     return vals[i] if i < len(vals) else (vals[-1] if vals else "")
+
+
+def value(fields, key, i=0):
+    """Wie first(), aber unausgefuellte Auswahlvorlagen ("None | Image |
+    Legend", "Unidentified | Antique | Modern", ...) und Platzhalter
+    ("—", "-") gelten als leer."""
+    v = squash(first(fields, key, i))
+    if is_template(v) or v in ("—", "–", "-", "–", "."):
+        return ""
+    return v
+
+
+def census_titles(page):
+    """'ID: Titel' je Census-Link der Zelle SOURCE, DESCRIPTION, getrennt durch ' || '.
+    Der Linktext ist der Census-Titel der antiken Vorlage, z. B.
+    'Aureus of Augustus / Crab and Butterfly (RIC 316) (owner: G. Duchoul)'."""
+    out = []
+    for target, text in page["refpairs"].get("SOURCEDESCRIPTION", []):
+        m = CENSUS_RE.search(target)
+        title = text.lstrip("›·> ").strip()
+        if m and title:
+            out.append(f"{m.group(1)}: {title}")
+    return " || ".join(dict.fromkeys(out))
 
 
 def rows_for_volume(path):
@@ -68,6 +91,20 @@ def rows_for_volume(path):
                 "census_source": census_source,
                 "transcript": first(f, "DIASKEUETRANSCRIPT", i),
                 "collection": first(f, "DIASKEUECOLLECTION", i),
+                # --- Kommentarmaske (AP3) und Quellen-Identifizierung (AP1/AP2)
+                "description": value(f, "DESCRIPTION", i),
+                "comment": value(f, "COMMENT", i),
+                "source_type": value(f, "SOURCETYPE", i),
+                "source_title": census_titles(page),
+                "source_ref": value(f, "SOURCEREF", i),
+                "source_comment": value(f, "SOURCECOMMENT", i),
+                "watermark": value(f, "WATERMARK"),
+                "technique": value(f, "TECHNIQUE"),
+                "underdrawing": value(f, "UNDERDRAWING"),
+                "drawing_aids": value(f, "DRAWINGAIDS") or value(f, "DRAWINGAID"),
+                "draughtsman": value(f, "DRAUGHTSMAN"),
+                "scribe": value(f, "SCRIBE"),
+                "remarks": value(f, "REMARKS"),
             })
     return out
 

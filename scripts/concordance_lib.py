@@ -140,7 +140,7 @@ def extract_bildband(path):
             continue
         loc = etree.QName(el).localname
         if loc == "pb":
-            cur = {"pb": squash(el.get("n", "")), "fields": {}, "refs": {}}
+            cur = {"pb": squash(el.get("n", "")), "fields": {}, "refs": {}, "refpairs": {}}
             pages.append(cur)
         elif loc == "row" and cur is not None:
             cells = [c for c in el if not isinstance(c, etree._Comment)
@@ -151,12 +151,20 @@ def extract_bildband(path):
             if not label:
                 continue
             value = squash(text_of(cells[1]))
-            targets = [r.get("target") for r in cells[1].iter(f"{{{TEI_NS}}}ref")
-                       if r.get("target")]
+            refs = [r for r in cells[1].iter(f"{{{TEI_NS}}}ref") if r.get("target")]
+            targets = [r.get("target") for r in refs]
             cur["fields"].setdefault(label, []).append(value)
             if targets:
                 cur["refs"].setdefault(label, []).extend(targets)
+                cur["refpairs"].setdefault(label, []).extend(
+                    (r.get("target"), squash(text_of(r))) for r in refs)
     return pages
+
+
+def is_template(value):
+    """Unausgefuellte Auswahlvorlage der Kommentarmaske, z. B.
+    'None | Ruler | Compasses | Other:' oder 'Obverse | Reverse | Not determined'."""
+    return value.count(" | ") >= 2
 
 
 # --------------------------------------------------------------- Diaskeué

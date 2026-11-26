@@ -78,6 +78,31 @@
   .more button:hover{border-color:var(--accent)}
   .pill{display:inline-block;font-size:11.5px;line-height:1;padding:4px 8px;border-radius:99px;
       background:var(--ok-soft);color:var(--ok);vertical-align:2px;margin-left:8px}
+
+  /* Antike Vorlage (Census, OCRE/CRRO/RPC) */
+  .src{margin-top:14px;border-top:1px solid var(--line-soft);padding-top:12px;max-width:62ch}
+  .src h4,.meta summary{font:600 11.5px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 6px}
+  .src ul{list-style:none;margin:0;padding:0}
+  .src li{font-size:14px;margin:3px 0;line-height:1.4}
+  .src .cid{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{font-size:12.5px;border:1px solid var(--line);border-radius:4px;padding:2px 8px;text-decoration:none;
+      color:var(--accent-ink);background:var(--paper)}
+  a.chip:hover{border-color:var(--accent)}
+  .chip .sys{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-right:5px}
+  .chip.txt{color:var(--ink2)}
+  .chip.bad{color:var(--muted);border-style:dashed}
+  .note{font-size:13px;color:var(--ink2);margin:8px 0 0;line-height:1.45}
+  .note b{font-weight:600;color:var(--ink)}
+
+  /* Angaben zu den Zeichnungen (Kommentarmaske) */
+  .meta{margin-top:14px;border-top:1px solid var(--line-soft);padding-top:10px}
+  .meta summary{cursor:pointer;margin:0;display:list-item}
+  .meta .tw{overflow-x:auto}
+  .meta table{border-collapse:collapse;width:100%;margin-top:8px;font-size:12.5px}
+  .meta th,.meta td{text-align:left;vertical-align:top;padding:5px 10px 5px 0;border-top:1px solid var(--line-soft)}
+  .meta thead th{border-top:0;color:var(--muted);font-weight:600;font-size:11.5px}
+  .meta tbody th{color:var(--ink2);font-weight:600;white-space:nowrap;width:1%}
 </style>
 </head>
 <body>
@@ -93,8 +118,16 @@
       <label>Bildband
         <select id="f-vol"><option value="">alle Bände</option></select>
       </label>
-      <label>Suche (Kaiser, Legende, Fundort)
-        <input id="f-q" type="search" placeholder="z.&#8202;B. Augustus, CAESAR AVG, Lugduni">
+      <label>Antike Vorlage
+        <select id="f-src">
+          <option value="">alle</option>
+          <option value="census">mit Census-Identifizierung</option>
+          <option value="typ">mit OCRE-, CRRO- oder RPC-Link</option>
+          <option value="none">ohne Identifizierung</option>
+        </select>
+      </label>
+      <label>Suche (Kaiser, Legende, Fundort, Vorlage, RIC)
+        <input id="f-q" type="search" placeholder="z.&#8202;B. Augustus, CAESAR AVG, Lugduni, RIC 316">
       </label>
       <label>Rechte Spalte
         <span class="seg" role="group" aria-label="Darstellung der Beschreibung">
@@ -120,10 +153,23 @@
   "use strict";
   const P = window.PAARE;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const M = window.PAARE_META || {};
+  const fmtDate = d => d ? new Date(d + "T12:00:00").toLocaleDateString("de-DE",
+      {day:"numeric", month:"long", year:"numeric"}) : "";
   document.getElementById("stand").textContent =
     P.length.toLocaleString("de-DE") + " verifizierte Beschreibungen · " +
-    P.reduce((a,p)=>a+p.sides.length,0).toLocaleString("de-DE") +
-    " Münzseiten · Scans: DLC (Goobi) und ThULB Jena · Datenstand 6. Juli 2026";
+    P.reduce((a,p)=>a+p.sides.length,0).toLocaleString("de-DE") + " Münzseiten · " +
+    P.filter(p => p.src).length.toLocaleString("de-DE") + " mit identifizierter antiker Vorlage" +
+    " · Scans: DLC (Goobi) und ThULB Jena" + (M.stand ? " · Datenstand " + fmtDate(M.stand) : "");
+
+  /* Suchtext je Beschreibung einmal vorberechnen */
+  P.forEach(p => {
+    p._q = [p.name, p.tx, p.coll, p.cit,
+            ...(p.src||[]).flatMap(s => [s.t, "census " + s.c]),
+            ...(p.refs||[]).map(x => x.l), ...(p.com||[]), ...(p.scom||[]),
+            ...p.sides.flatMap(s => [s.leg, s.desc])
+           ].filter(Boolean).join(" \n ").toLowerCase();
+  });
 
   /* Filter-Vorbereitung */
   const vols = [...new Set(P.flatMap(p => p.sides.map(s => s.v)))].sort((a,b)=>a-b);
@@ -131,6 +177,7 @@
   vols.forEach(v => { const o=document.createElement("option");
     o.value=v; o.textContent="Band "+String(v).padStart(2,"0"); selVol.appendChild(o); });
   const inQ = document.getElementById("f-q");
+  const selSrc = document.getElementById("f-src");
   let mode = "tx";
 
   /* DLC-Bildstatus (Probe unten): unknown | ok | notok.
@@ -146,6 +193,49 @@
     h = h.replace(/In (una|altera|priore|posteriore|auersa)( parte)?\.\s*/g,
                   m => `<span class="part">${m.trim()}</span>`);
     return h;
+  }
+  const STYP = {"Antique":"antik", "Unidentified":"nicht identifiziert", "Modern":"modern",
+                "Antique/Modern":"antik oder modern"};
+  function refChip(x){
+    if(!x.u) return `<span class="chip txt" title="Referenz ohne Normdaten-Link">${esc(x.l)}</span>`;
+    const bad = x.ok === 0;
+    const tip = bad ? `In ${x.s} nicht gefunden – Referenz bitte prüfen` : `Typ bei ${x.s} öffnen`;
+    return `<a class="chip${bad?" bad":""}" href="${esc(x.u)}" target="_blank" rel="noopener" title="${esc(tip)}">`+
+           `<span class="sys">${esc(x.s)}</span>${esc(x.l)}${bad?" · nicht gefunden":""}</a>`;
+  }
+  function srcHTML(p){
+    const src = p.src||[], refs = p.refs||[], com = p.com||[], scom = p.scom||[];
+    const typ = (p.styp||[]).filter(t => t !== "Antique");
+    if(!src.length && !refs.length && !com.length && !scom.length && !typ.length) return "";
+    let h = `<section class="src"><h4>Antike Vorlage</h4>`;
+    if(src.length){
+      h += `<ul>${src.map(s => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t || "Census-Datensatz")}&nbsp;&#8599;</a> <span class="cid">Census ${esc(s.c)}</span></li>`).join("")}</ul>`;
+    } else if(typ.length){
+      h += `<p class="note">Vorlage: ${typ.map(t => esc(STYP[t]||t)).join(", ")}</p>`;
+    } else {
+      h += `<p class="note">Keine Census-Identifizierung eingetragen.</p>`;
+    }
+    if(refs.length) h += `<div class="chips">${refs.map(refChip).join("")}</div>`;
+    scom.forEach(c => { h += `<p class="note"><b>Zur Vorlage:</b> ${esc(c)}</p>`; });
+    com.forEach(c => { h += `<p class="note"><b>Kommentar:</b> ${esc(c)}</p>`; });
+    return h + `</section>`;
+  }
+  const META_ROWS = [["desc","Beschreibung"], ["wm","Wasserzeichen"], ["ud","Vorzeichnung"],
+    ["da","Zeichenhilfen"], ["tq","Technik"], ["dm","Zeichner"], ["sc","Schreiber"],
+    ["rem","Bemerkungen"], ["cp","Census-Datensatz"]];
+  const deNone = v => v === "None" ? "keine" : v;
+  function metaHTML(p){
+    const rows = META_ROWS.filter(([k]) => p.sides.some(s => s[k]));
+    if(!rows.length) return "";
+    const head = p.sides.map(s => `<th>${s.s==="O"?"Avers":s.s==="R"?"Revers":"Seite"} · Bd ${s.v}, fol. ${esc(s.pb)}</th>`).join("");
+    const body = rows.map(([k, label]) => `<tr><th>${label}</th>${p.sides.map(s => {
+        const v = s[k];
+        if(!v) return "<td>–</td>";
+        if(k === "cp") return `<td><a href="${esc(v)}" target="_blank" rel="noopener">Census ${esc(v.split("/").pop())}&nbsp;&#8599;</a></td>`;
+        return `<td>${esc(deNone(v))}</td>`;
+      }).join("")}</tr>`).join("");
+    return `<details class="meta"><summary>Angaben zu den Zeichnungen</summary>
+      <div class="tw"><table><thead><tr><th></th>${head}</tr></thead><tbody>${body}</tbody></table></div></details>`;
   }
   function cardHTML(p){
     const figs = p.sides.map(s => `
@@ -169,6 +259,8 @@
         <h3>${esc(p.name)||"Ohne Zuordnungsnamen"}<span class="pill">verifiziert</span></h3>
         <div class="cit">${esc(p.cit)}</div>
         ${right}
+        ${srcHTML(p)}
+        ${metaHTML(p)}
         <div class="links">
           ${p.dph?`<a href="${esc(p.dph)}" target="_blank" rel="noopener">Beschreibungs-Scan bei Phaidra (Wien) &#8599;</a>`:""}
           ${p.dview?`<a href="${esc(p.dview)}" target="_blank" rel="noopener">Beschreibung im DLC &#8599;</a>`:""}
@@ -190,19 +282,20 @@
     morebtn.textContent = `Weitere ${Math.min(PAGE, filtered.length-shown)} anzeigen (${filtered.length-shown} übrig)`;
   }
   function apply(){
-    const v = selVol.value, q = inQ.value.trim().toLowerCase();
+    const v = selVol.value, q = inQ.value.trim().toLowerCase(), fs = selSrc.value;
     filtered = P.filter(p => {
       if(v && !p.sides.some(s => s.v===+v)) return false;
-      if(q && !((p.name||"").toLowerCase().includes(q)
-             || (p.tx||"").toLowerCase().includes(q)
-             || (p.coll||"").toLowerCase().includes(q)
-             || p.sides.some(s => (s.leg||"").toLowerCase().includes(q)))) return false;
+      if(fs === "census" && !p.src) return false;
+      if(fs === "typ" && !(p.refs||[]).some(x => x.u)) return false;
+      if(fs === "none" && p.src) return false;
+      if(q && !p._q.includes(q)) return false;
       return true;
     });
     cards.innerHTML=""; shown=0; renderMore();
     hits.textContent = filtered.length.toLocaleString("de-DE")+" Paare";
   }
   selVol.addEventListener("change", apply);
+  selSrc.addEventListener("change", apply);
   let deb; inQ.addEventListener("input", ()=>{clearTimeout(deb); deb=setTimeout(apply,200);});
   morebtn.addEventListener("click", renderMore);
 
